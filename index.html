@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultados de Loterias</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="app-title-group">
+          <h1>Resultados de Loterias</h1>
+          <p>Veja os últimos resultados das principais loterias da Caixa.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="user-info" id="userInfo" style="display: none;">
+            <span id="userName">–</span>
+          </div>
+          <button
+            id="refreshAll"
+            class="icon-button"
+            title="Atualizar resultados"
+          >
+            🔄
+          </button>
+          <button
+            id="logoutBtn"
+            class="logout-btn"
+            title="Sair"
+            style="display: none;"
+          >
+            Sair
+          </button>
+        </div>
+      </header>
+
+      <nav class="tab-bar">
+        <button class="tab active" data-lottery="lotofacil">Lotofácil</button>
+        <button class="tab" data-lottery="megasena">Mega-Sena</button>
+        <button class="tab" data-lottery="quina">Quina</button>
+        <button class="tab" data-lottery="lotomania">Lotomania</button>
+        <button class="tab" data-lottery="diadesorte">Dia de Sorte</button>
+      </nav>
+
+      <main class="content">
+        <section
+          class="lottery-panel active"
+          id="panel-lotofacil"
+          aria-label="Lotofácil"
+        >
+          <div class="card">
+            <div class="card-header">
+              <h2>Lotofácil</h2>
+              <span class="badge" id="status-lotofacil">Carregando...</span>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <span>Concurso</span>
+                <strong id="concurso-lotofacil">–</strong>
+              </div>
+              <div class="info-row">
+                <span>Data</span>
+                <strong id="data-lotofacil">–</strong>
+              </div>
+              <div class="numbers" id="dezenas-lotofacil"></div>
+              <div class="extra" id="extra-lotofacil"></div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="lottery-panel"
+          id="panel-megasena"
+          aria-label="Mega-Sena"
+        >
+          <div class="card">
+            <div class="card-header">
+              <h2>Mega-Sena</h2>
+              <span class="badge" id="status-megasena">Carregando...</span>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <span>Concurso</span>
+                <strong id="concurso-megasena">–</strong>
+              </div>
+              <div class="info-row">
+                <span>Data</span>
+                <strong id="data-megasena">–</strong>
+              </div>
+              <div class="numbers" id="dezenas-megasena"></div>
+              <div class="extra" id="extra-megasena"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lottery-panel" id="panel-quina" aria-label="Quina">
+          <div class="card">
+            <div class="card-header">
+              <h2>Quina</h2>
+              <span class="badge" id="status-quina">Carregando...</span>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <span>Concurso</span>
+                <strong id="concurso-quina">–</strong>
+              </div>
+              <div class="info-row">
+                <span>Data</span>
+                <strong id="data-quina">–</strong>
+              </div>
+              <div class="numbers" id="dezenas-quina"></div>
+              <div class="extra" id="extra-quina"></div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="lottery-panel"
+          id="panel-lotomania"
+          aria-label="Lotomania"
+        >
+          <div class="card">
+            <div class="card-header">
+              <h2>Lotomania</h2>
+              <span class="badge" id="status-lotomania">Carregando...</span>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <span>Concurso</span>
+                <strong id="concurso-lotomania">–</strong>
+              </div>
+              <div class="info-row">
+                <span>Data</span>
+                <strong id="data-lotomania">–</strong>
+              </div>
+              <div class="numbers numbers-wrap" id="dezenas-lotomania"></div>
+              <div class="extra" id="extra-lotomania"></div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="lottery-panel"
+          id="panel-diadesorte"
+          aria-label="Dia de Sorte"
+        >
+          <div class="card">
+            <div class="card-header">
+              <h2>Dia de Sorte</h2>
+              <span class="badge" id="status-diadesorte">Carregando...</span>
+            </div>
+            <div class="card-body">
+              <div class="info-row">
+                <span>Concurso</span>
+                <strong id="concurso-diadesorte">–</strong>
+              </div>
+              <div class="info-row">
+                <span>Data</span>
+                <strong id="data-diadesorte">–</strong>
+              </div>
+              <div class="numbers" id="dezenas-diadesorte"></div>
+              <div class="extra" id="extra-diadesorte"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Fonte: APIs oficiais da Caixa Econômica Federal</span>
+      </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Aguardar o carregamento do Supabase e inicializar
+      (function() {
+        function initSupabase() {
+          if (typeof supabase === 'undefined') {
+            setTimeout(initSupabase, 50);
+            return;
+          }
+          
+          // Configuração
+          const SUPABASE_URL = 'https://uwvxsmbrxoqcbbowahos.supabase.co';
+          const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3dnhzbWJyeG9xY2Jib3dhaG9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MTYzMjEsImV4cCI6MjA3OTk5MjMyMX0.cs-v73WNz8TKgAaiifmfHWGRlsswG456fgofynyEHEE';
+          
+          // Inicializar cliente
+          window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          
+          // Carregar scripts dependentes
+          const scripts = ['auth.js', 'script.js'];
+          let currentIndex = 0;
+          
+          function loadNextScript() {
+            if (currentIndex >= scripts.length) return;
+            
+            const script = document.createElement('script');
+            script.src = scripts[currentIndex];
+            script.onload = function() {
+              currentIndex++;
+              loadNextScript();
+            };
+            script.onerror = function() {
+              console.error('Erro ao carregar script:', scripts[currentIndex]);
+              currentIndex++;
+              loadNextScript();
+            };
+            document.body.appendChild(script);
+          }
+          
+          loadNextScript();
+        }
+        
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initSupabase);
+        } else {
+          initSupabase();
+        }
+      })();
+    </script>
+  </body>
+</html>

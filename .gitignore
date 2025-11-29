@@ -1,0 +1,35 @@
+# Dependências
+node_modules/
+package-lock.json
+yarn.lock
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Supabase (se usar localmente)
+.supabase/
+
+# Arquivos de ambiente (se adicionar no futuro)
+.env
+.env.local
+.env.*.local
+

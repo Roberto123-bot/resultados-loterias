@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Resultados de Loterias</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="login-page">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>🎰 Resultados de Loterias</h1>
+          <p>Faça login para acessar os resultados</p>
+        </div>
+
+        <div class="login-tabs">
+          <button class="tab-btn active" data-tab="login">Entrar</button>
+          <button class="tab-btn" data-tab="signup">Cadastrar</button>
+        </div>
+        
+        <script>
+          // Inicializar abas imediatamente (não depende de scripts externos)
+          (function() {
+            function setupTabs() {
+              const tabButtons = document.querySelectorAll('.tab-btn');
+              const loginForm = document.getElementById('loginForm');
+              const signupForm = document.getElementById('signupForm');
+              
+              if (!tabButtons.length || !loginForm || !signupForm) {
+                setTimeout(setupTabs, 50);
+                return;
+              }
+              
+              tabButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  const tab = this.dataset.tab;
+                  
+                  // Atualizar botões
+                  tabButtons.forEach(b => b.classList.remove('active'));
+                  this.classList.add('active');
+                  
+                  // Atualizar formulários
+                  if (tab === 'login') {
+                    loginForm.classList.add('active');
+                    signupForm.classList.remove('active');
+                  } else if (tab === 'signup') {
+                    loginForm.classList.remove('active');
+                    signupForm.classList.add('active');
+                  }
+                });
+              });
+            }
+            
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', setupTabs);
+            } else {
+              setupTabs();
+            }
+          })();
+        </script>
+
+        <!-- Formulário de Login -->
+        <form id="loginForm" class="auth-form active">
+          <div class="form-group">
+            <label for="loginEmail">E-mail</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="seu@email.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Senha</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span class="btn-text">Entrar</span>
+            <span class="btn-loader" style="display: none">⏳</span>
+          </button>
+          <div id="loginError" class="error-message" style="display: none"></div>
+        </form>
+
+        <!-- Formulário de Cadastro -->
+        <form id="signupForm" class="auth-form">
+          <div class="form-group">
+            <label for="signupName">Nome</label>
+            <input
+              type="text"
+              id="signupName"
+              placeholder="Seu nome"
+              required
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">E-mail</label>
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="seu@email.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Senha</label>
+            <input
+              type="password"
+              id="signupPassword"
+              placeholder="Mínimo 6 caracteres"
+              required
+              autocomplete="new-password"
+              minlength="6"
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="signupBtn">
+            <span class="btn-text">Criar Conta</span>
+            <span class="btn-loader" style="display: none">⏳</span>
+          </button>
+          <div id="signupError" class="error-message" style="display: none"></div>
+          <div id="signupSuccess" class="success-message" style="display: none"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // Aguardar o carregamento do Supabase e inicializar
+      (function() {
+        function initSupabase() {
+          if (typeof supabase === 'undefined') {
+            setTimeout(initSupabase, 50);
+            return;
+          }
+          
+          // Configuração
+          const SUPABASE_URL = 'https://uwvxsmbrxoqcbbowahos.supabase.co';
+          const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3dnhzbWJyeG9xY2Jib3dhaG9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0MTYzMjEsImV4cCI6MjA3OTk5MjMyMX0.cs-v73WNz8TKgAaiifmfHWGRlsswG456fgofynyEHEE';
+          
+          // Inicializar cliente
+          window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          
+          // Carregar scripts dependentes
+          const scripts = ['auth.js', 'login.js'];
+          let currentIndex = 0;
+          
+          function loadNextScript() {
+            if (currentIndex >= scripts.length) return;
+            
+            const script = document.createElement('script');
+            script.src = scripts[currentIndex];
+            script.onload = function() {
+              currentIndex++;
+              loadNextScript();
+            };
+            script.onerror = function() {
+              console.error('Erro ao carregar script:', scripts[currentIndex]);
+              currentIndex++;
+              loadNextScript();
+            };
+            document.body.appendChild(script);
+          }
+          
+          loadNextScript();
+        }
+        
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initSupabase);
+        } else {
+          initSupabase();
+        }
+      })();
+    </script>
+  </body>
+</html>
+
